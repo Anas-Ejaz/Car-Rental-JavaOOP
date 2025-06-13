@@ -3,5 +3,6 @@ public class Main {
         login l = new login();
         l.loginPage();
         System.out.println("fuck you");
+        System.out.println("Fuck you too");
     }
 }
