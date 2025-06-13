@@ -6,6 +6,7 @@ public class signup {
     void signUp(){
         JFrame f = new JFrame("Login");
         f.setBounds(400,120,800, 500);
+        f.setBackground(Color.BLACK);
         f.setLayout(null);
 
         JPanel imagePanel = new JPanel();

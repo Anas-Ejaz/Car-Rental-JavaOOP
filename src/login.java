@@ -8,6 +8,7 @@ public class login {
         JFrame f = new JFrame("Login");
         f.setBounds(400, 120, 800, 500);
         f.setLayout(null);
+        f.setBackground(Color.BLACK);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Panel for Image (left half)
@@ -25,7 +26,6 @@ public class login {
         loginPanel.setLayout(null);
         loginPanel.setBackground(Color.BLACK);
 
-        JLabel username = new JLabel("Username");
         JLabel heading = new JLabel("LOGIN");
         heading.setForeground(Color.WHITE);
         heading.setBounds(40, 10, 200, 30);
@@ -33,12 +33,13 @@ public class login {
         JSeparator underline = new JSeparator();
         underline.setBounds(37, 40, 96, 10); // X, Y just below label, width, height (thickness)
         underline.setForeground(Color.yellow);
-
+        
         // Add both to your panel
         loginPanel.add(heading);
         loginPanel.add(underline);
         loginPanel.add(heading);
-
+        
+        JLabel username = new JLabel("Username");
         username.setForeground(Color.WHITE);
         username.setBounds(50, 50, 100, 30);
         loginPanel.add(username);
