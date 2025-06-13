@@ -58,12 +58,16 @@ public class admin {
         back.setForeground(Color.white);
         back.setBackground(Color.green);
         a.add(back);
+<<<<<<< Updated upstream
     
     JButton dashboard= new JButton("dashboard");
     dashboard.setBounds(600,35,110,30);
     dashboard.setForeground(Color.white);
     dashboard.setBackground(Color.green);
     a.add(dashboard);
+=======
+        
+>>>>>>> Stashed changes
     }
 
 }
