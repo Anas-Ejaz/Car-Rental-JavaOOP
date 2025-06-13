@@ -36,27 +36,34 @@ public class admin {
         a.setVisible(true);
 
         JButton cars=new JButton("Cars");
-        cars.setBounds(20,120, 110, 30);
+        cars.setBounds(60,120, 110, 30);
         cars.setForeground(Color.white);
         cars.setBackground(Color.green);
         a.add(cars);
 
         JButton transaction=new JButton("Transactions");
-        transaction.setBounds(20,180, 110, 30);
+        transaction.setBounds(60,180, 110, 30);
         transaction.setForeground(Color.white);
         transaction.setBackground(Color.green);
         a.add(transaction);
 
         JButton employee=new JButton("Employee");
-        employee.setBounds(20,240, 110, 30);
+        employee.setBounds(60,240, 110, 30);
         employee.setForeground(Color.white);
         employee.setBackground(Color.green);
         a.add(employee);
 
         JButton back=new JButton("Return");
-        back.setBounds(20,300, 110, 30);
+        back.setBounds(620,400, 110, 30);
         back.setForeground(Color.white);
         back.setBackground(Color.green);
         a.add(back);
+    
+    JButton dashboard= new JButton("dashboard");
+    dashboard.setBounds(600,35,110,30);
+    dashboard.setForeground(Color.white);
+    dashboard.setBackground(Color.green);
+    a.add(dashboard);
     }
+
 }
