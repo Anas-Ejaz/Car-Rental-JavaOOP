@@ -58,12 +58,12 @@ public class admin {
         employee.setBackground(Color.green);
         a.add(employee);
 
-        //error here
-            //     employee.addActionListener(e->{
-            // employee e1= new employee()
-            // e1.Employee();
-            // a.dispose();
-            //     });
+        // no error here now apnay file hi src se bahir bnai hoi thi
+        employee.addActionListener(e->{
+            employee e1= new employee();
+            e1.Employee();
+            a.dispose();
+        });
 
         JButton back=new JButton("Return");
         back.setBounds(620,400, 110, 30);
