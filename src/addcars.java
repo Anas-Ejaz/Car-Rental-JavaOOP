@@ -40,19 +40,19 @@ public class addcars {
         a.add(add);
 
         JLabel name = new JLabel("Name:");
-        name.setBounds(200, 135, 100, 30);
+        name.setBounds(200, 150, 100, 30);
         name.setForeground(Color.white);
         a.add(name);
         JTextField nameField = new JTextField();
-        nameField.setBounds(300, 135, 150, 30); 
+        nameField.setBounds(320, 195, 150, 30); 
         a.add(nameField);
 
         JLabel nameplate = new JLabel("Name Plate No:");
-        nameplate.setBounds(200, 190, 100, 30);
+        nameplate.setBounds(200, 195, 100, 30);
         nameplate.setForeground(Color.white);
         a.add(nameplate);
         JTextField nameplateField = new JTextField();
-        nameplateField.setBounds(300, 190, 150, 30); 
+        nameplateField.setBounds(320, 190, 150, 30); 
         a.add(nameplateField);
     
         JLabel brand = new JLabel("Brand:");
