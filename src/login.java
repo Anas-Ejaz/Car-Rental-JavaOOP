@@ -11,16 +11,13 @@ public class login {
         f.setBackground(Color.BLACK);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Panel for Image (left half)
         JPanel imagePanel = new JPanel();
         imagePanel.setBounds(0, 0, 400, 500);
         imagePanel.setLayout(null);
 
-        JLabel imageLabel = new JLabel(new ImageIcon("src\\mainImage.png")); // Replace with your image path
-        imageLabel.setBounds(0, 0, 400, 500);
+        JLabel imageLabel = new JLabel(new ImageIcon("src\\mainImage.png")); 
         imagePanel.add(imageLabel);
 
-        // Panel for login (right half)
         JPanel loginPanel = new JPanel();
         loginPanel.setBounds(400, 0, 400, 500);
         loginPanel.setLayout(null);
@@ -31,10 +28,9 @@ public class login {
         heading.setBounds(40, 10, 200, 30);
         heading.setFont(new Font("georgia", Font.BOLD, 25));
         JSeparator underline = new JSeparator();
-        underline.setBounds(37, 40, 96, 10); // X, Y just below label, width, height (thickness)
+        underline.setBounds(37, 40, 96, 10); 
         underline.setForeground(Color.yellow);
         
-        // Add both to your panel
         loginPanel.add(heading);
         loginPanel.add(underline);
         loginPanel.add(heading);
@@ -66,8 +62,8 @@ public class login {
         JButton signUpButton = new JButton("Sign Up");
         signUpButton.setForeground(Color.WHITE);
         signUpButton.setBackground(Color.GREEN);
-        loginButton.setBounds(150, 155, 100, 30);     // 40px above signUpButton
-        signUpButton.setBounds(150, 200, 100, 30);    // remains as is
+        loginButton.setBounds(150, 155, 100, 30);  
+        signUpButton.setBounds(150, 200, 100, 30);
 
         loginPanel.add(signUpButton);
 

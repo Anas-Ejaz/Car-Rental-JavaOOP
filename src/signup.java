@@ -12,7 +12,7 @@ public class signup {
         JPanel imagePanel = new JPanel();
         imagePanel.setBounds(0, 0, 400, 500);
         imagePanel.setLayout(null);
-        JLabel imageLabel = new JLabel(new ImageIcon("src\\mainImage.png")); // Replace with your image path
+        JLabel imageLabel = new JLabel(new ImageIcon("src\\mainImage.png")); 
         imageLabel.setBounds(0, 0, 400, 500);
         imagePanel.add(imageLabel);
         f.add(imagePanel);
@@ -28,7 +28,7 @@ public class signup {
         heading.setFont(new Font("georgia", Font.BOLD, 25));
 
         JSeparator underline = new JSeparator();
-        underline.setBounds(37, 40, 115, 10); // X, Y just below label, width, height (thickness)
+        underline.setBounds(37, 40, 115, 10); 
         underline.setForeground(Color.YELLOW);
 
         signupPanel.add(heading);
@@ -59,7 +59,7 @@ public class signup {
         signupPanel.add(confirmPassword);
         
         JPasswordField confirmPasswordText = new JPasswordField();
-        confirmPasswordText.setBounds(210, 150, 100, 30); // moved further right
+        confirmPasswordText.setBounds(210, 150, 100, 30);
         signupPanel.add(confirmPasswordText);
         
         JButton loginButton = new JButton("Login");
