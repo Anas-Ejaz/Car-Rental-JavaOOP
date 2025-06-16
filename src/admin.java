@@ -58,7 +58,6 @@ public class admin {
         employee.setBackground(Color.green);
         a.add(employee);
 
-        // no error here now apnay file hi src se bahir bnai hoi thi
         employee.addActionListener(e->{
             employee e1= new employee();
             e1.Employee();

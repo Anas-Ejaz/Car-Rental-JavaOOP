@@ -36,6 +36,11 @@ public class cars {
         addcars.setForeground(Color.white);
         addcars.setBackground(Color.green);
         a.add(addcars);
+        addcars.addActionListener(e->{
+            addcars ac=new addcars();
+            ac.addcars();
+            a.dispose();
+        });
 
         JButton viewcars=new JButton("View Cars");
         viewcars.setBounds(60,180, 110, 30);

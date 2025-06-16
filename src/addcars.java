@@ -1,0 +1,111 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+public class addcars {
+    
+    void addcars(){
+        JFrame a= new JFrame("Add Cars");
+        a.setBounds(400, 120, 800, 500);
+        a.setBackground(Color.BLACK);
+        a.setLayout(null);
+
+        ImageIcon backgroundImg = new ImageIcon("src\\carbg.jpg");
+        JLabel background = new JLabel(backgroundImg);
+        background.setBounds(400, 120, 800, 500);
+        a.setContentPane(background);
+
+        JLabel posh= new JLabel("POSH");
+        posh.setBounds(20, 0, 250 , 50);
+        posh.setFont(new Font("georgia", Font.BOLD, 30));
+        posh.setForeground(Color.white);
+        a.add(posh);
+        
+        JSeparator sep= new JSeparator();
+        sep.setBounds(21, 40, 96, 10); 
+        sep.setForeground(Color.yellow);
+        a.add(sep);
+
+        JLabel car= new JLabel("Car Rental Management System");
+        car.setBounds(20, 35, 350, 50);
+        car.setFont(new Font ("georgia", Font.PLAIN, 15));
+        car.setForeground(Color.white);
+        a.add(car);
+        
+        a.setVisible(true);
+
+        JButton add=new JButton("Add Car");
+        add.setBounds(60,120, 110, 30);
+        add.setForeground(Color.white);
+        add.setBackground(Color.green);
+        a.add(add);
+
+        JLabel name = new JLabel("Name:");
+        name.setBounds(200, 135, 100, 30);
+        name.setForeground(Color.white);
+        a.add(name);
+        JTextField nameField = new JTextField();
+        nameField.setBounds(300, 135, 150, 30); 
+        a.add(nameField);
+
+        JLabel nameplate = new JLabel("Name Plate No:");
+        nameplate.setBounds(200, 190, 100, 30);
+        nameplate.setForeground(Color.white);
+        a.add(nameplate);
+        JTextField nameplateField = new JTextField();
+        nameplateField.setBounds(300, 190, 150, 30); 
+        a.add(nameplateField);
+    
+        JLabel brand = new JLabel("Brand:");
+        brand.setBounds(200, 245, 100, 30);
+        brand.setForeground(Color.white);
+        a.add(brand);
+        JTextField brandField = new JTextField();
+        brandField.setBounds(200, 245, 150, 30); 
+        a.add(brandField);
+
+        JLabel model= new JLabel("Model:");
+        model.setBounds(300, 245, 100, 30);
+        model.setForeground(Color.white);
+        a.add(model);
+        JTextField modelField = new JTextField();
+        modelField.setBounds(300, 245, 150, 30); 
+        a.add(modelField);
+
+        JLabel engNo= new JLabel("Engine Number:");
+        engNo.setBounds(200, 335, 100, 30);
+        engNo.setForeground(Color.white);
+        a.add(engNo);
+        JTextField engNoField = new JTextField();
+        brandField.setBounds(300, 335, 150, 30); 
+        a.add(engNoField);
+
+        JLabel color = new JLabel("Color:");
+        brand.setBounds(200, 385, 100, 30);
+        brand.setForeground(Color.white);
+        a.add(color);
+        JTextField colorField = new JTextField();
+        colorField.setBounds(300, 385, 150, 30); 
+        a.add(colorField);
+
+        JLabel price= new JLabel("Price:");
+        price.setBounds(200, 435, 100, 30); 
+        price.setForeground(Color.white);
+        a.add(price);
+        JTextField priceField = new JTextField();
+        priceField.setBounds(300, 435, 150, 30); 
+        a.add(priceField);
+    
+
+        JButton back=new JButton("Return");
+        back.setBounds(620,400, 110, 30);
+        back.setForeground(Color.white);
+        back.setBackground(Color.green);
+        a.add(back);
+
+        back.addActionListener(e->{
+            cars c=new cars();
+            c.car();
+            a.dispose();
+        });
+    }
+}
