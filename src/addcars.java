@@ -34,65 +34,65 @@ public class addcars {
         a.setVisible(true);
 
         JButton add=new JButton("Add Car");
-        add.setBounds(60,120, 110, 30);
+        add.setBounds(620 ,350, 110, 30);
         add.setForeground(Color.white);
         add.setBackground(Color.green);
         a.add(add);
 
         JLabel name = new JLabel("Name:");
-        name.setBounds(200, 150, 100, 30);
+        name.setBounds(60, 115, 100, 30);
         name.setForeground(Color.white);
         a.add(name);
         JTextField nameField = new JTextField();
-        nameField.setBounds(320, 195, 150, 30); 
+        nameField.setBounds(160, 115, 150, 30); 
         a.add(nameField);
 
-        JLabel nameplate = new JLabel("Name Plate No:");
-        nameplate.setBounds(200, 195, 100, 30);
+        JLabel nameplate = new JLabel("Plate No:");
+        nameplate.setBounds(60, 170, 100, 30);
         nameplate.setForeground(Color.white);
         a.add(nameplate);
         JTextField nameplateField = new JTextField();
-        nameplateField.setBounds(320, 190, 150, 30); 
+        nameplateField.setBounds(160, 170, 150, 30); 
         a.add(nameplateField);
     
         JLabel brand = new JLabel("Brand:");
-        brand.setBounds(200, 245, 100, 30);
+        brand.setBounds(60, 225, 100, 30);
         brand.setForeground(Color.white);
         a.add(brand);
         JTextField brandField = new JTextField();
-        brandField.setBounds(200, 245, 150, 30); 
+        brandField.setBounds(160, 225, 150, 30); 
         a.add(brandField);
 
         JLabel model= new JLabel("Model:");
-        model.setBounds(300, 245, 100, 30);
+        model.setBounds(60, 230, 100, 30);
         model.setForeground(Color.white);
         a.add(model);
         JTextField modelField = new JTextField();
-        modelField.setBounds(300, 245, 150, 30); 
+        modelField.setBounds(160, 230, 150, 30); 
         a.add(modelField);
 
         JLabel engNo= new JLabel("Engine Number:");
-        engNo.setBounds(200, 335, 100, 30);
+        engNo.setBounds(60, 285, 100, 30);
         engNo.setForeground(Color.white);
         a.add(engNo);
         JTextField engNoField = new JTextField();
-        brandField.setBounds(300, 335, 150, 30); 
+        brandField.setBounds(160, 285, 150, 30); 
         a.add(engNoField);
 
         JLabel color = new JLabel("Color:");
-        brand.setBounds(200, 385, 100, 30);
-        brand.setForeground(Color.white);
+        color.setBounds(60, 345, 100, 30);
+        color.setForeground(Color.white);
         a.add(color);
         JTextField colorField = new JTextField();
-        colorField.setBounds(300, 385, 150, 30); 
+        colorField.setBounds(160, 345, 150, 30); 
         a.add(colorField);
 
         JLabel price= new JLabel("Price:");
-        price.setBounds(200, 435, 100, 30); 
+        price.setBounds(60, 445, 100, 30); 
         price.setForeground(Color.white);
         a.add(price);
         JTextField priceField = new JTextField();
-        priceField.setBounds(300, 435, 150, 30); 
+        priceField.setBounds(160, 445, 150, 30); 
         a.add(priceField);
     
 
