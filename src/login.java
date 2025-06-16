@@ -16,6 +16,7 @@ public class login {
         imagePanel.setLayout(null);
 
         JLabel imageLabel = new JLabel(new ImageIcon("src\\mainImage.png")); 
+        imageLabel.setBounds(0, 0, 400, 500);
         imagePanel.add(imageLabel);
 
         JPanel loginPanel = new JPanel();
