@@ -72,15 +72,15 @@ public class login {
             String user = userText.getText();
             String pass = new String(passwordText.getPassword());
             
+            database d = new database();
+            if (d.verifyUser(user, pass)) { 
+                JOptionPane.showMessageDialog(f, "Login Successful");
                 f.dispose();
                 admin a= new admin(); 
                 a.adminPortal();
-
-            // if (user.equals("admin") && pass.equals("admin")) { 
-            //     JOptionPane.showMessageDialog(f, "Login Successful");
-            // } else {
-            //     JOptionPane.showMessageDialog(f, "Login Failed");
-            // }
+            } else {
+                JOptionPane.showMessageDialog(f, "Login Failed");
+            }
         });
 
         signUpButton.addActionListener(e -> {
