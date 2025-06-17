@@ -37,6 +37,11 @@ public class employee{
         AddEmployee.setForeground(Color.white);
         AddEmployee.setBackground(Color.green);
         a.add(AddEmployee);
+            AddEmployee.addActionListener(e->{
+            addemp em=new addemp();
+            em.addemployee();
+            a.dispose();
+        });
 
         JButton ViewEmployee=new JButton("View Employee");
         ViewEmployee.setBounds(60,180, 110, 30);
