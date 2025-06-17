@@ -61,14 +61,32 @@ public class signup {
         JPasswordField confirmPasswordText = new JPasswordField();
         confirmPasswordText.setBounds(210, 150, 100, 30);
         signupPanel.add(confirmPasswordText);
-        
-        JButton loginButton = new JButton("Login");
-        loginButton.setBounds(150, 200, 100, 30);
-        loginButton.setForeground(Color.WHITE);
-        loginButton.setBackground(Color.GREEN); 
-        signupPanel.add(loginButton);
 
-        loginButton.addActionListener(e->{
+        JLabel phone=new JLabel("Phone");
+        phone.setBounds(100, 200, 220, 30);
+        phone.setForeground(Color.WHITE);
+        signupPanel.add(phone);
+
+        JTextField phoneField=new JTextField();
+        phoneField.setBounds(210, 200, 100, 30);
+        signupPanel.add(phoneField);
+
+        JLabel address=new JLabel("Address");
+        address.setBounds(100, 250, 220, 30);
+        address.setForeground(Color.WHITE);
+        signupPanel.add(address);
+
+        JTextField addressField= new JTextField();
+        addressField.setBounds(210, 250, 100, 30);
+        signupPanel.add(addressField);
+
+        JButton SignUpButton = new JButton("Sign Up");
+        SignUpButton.setBounds(150, 300, 100, 30);
+        SignUpButton.setForeground(Color.WHITE);
+        SignUpButton.setBackground(Color.GREEN); 
+        signupPanel.add(SignUpButton);
+
+        SignUpButton.addActionListener(e->{
             String user = userText.getText();
             String pass = new String(passwordText.getPassword());
             String confirmPass = new String(confirmPasswordText.getPassword());
