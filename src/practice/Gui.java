@@ -69,12 +69,13 @@ public class Gui {
         submitButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 try {
-                    int id = Integer.parseInt(intField.getText());
+                    int intL = Integer.parseInt(intLabel.getText());
                     String name = strField1.getText();
-                    String email = strField2.getText();
-                    String address = strField3.getText();
+                    String mine = strField2.getText();
+                    String marry = strField3.getText();
 
-                    
+                    DataBase d = new DataBase();
+                    d.insert(intL, name,mine,marry);
 
                     // Add your DB code here
                     JOptionPane.showMessageDialog(f, "Data sent successfully!");
