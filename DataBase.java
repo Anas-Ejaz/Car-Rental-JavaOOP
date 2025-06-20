@@ -37,6 +37,70 @@ public class DataBase {
 
 
 
+
+    // Update Values In database
+    public void updateUser(String username, String newPassword, int newPhone, String newAddress) {
+        try {
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+
+            String sql = "UPDATE ZaraAnns SET Password = ?, Phone = ?, Address = ? WHERE Username = ?";
+            PreparedStatement prep = con.prepareStatement(sql);
+
+            prep.setString(1, newPassword);
+            prep.setInt(2, newPhone);
+            prep.setString(3, newAddress);
+            prep.setString(4, username); // condition to find the user
+
+            int rowsAffected = prep.executeUpdate();
+
+            if (rowsAffected > 0) {
+                System.out.println("User updated successfully!");
+            } else {
+                System.out.println("No user found with the given username.");
+            }
+
+            prep.close();
+            con.close();
+        } catch (Exception e) {
+            System.out.println("Update failed.");
+            e.printStackTrace();
+        }
+    }
+
+
+
+
+
+
+    // For Deletion of a row in DataBase
+    public void deleteUser(String username) {
+        try {
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+
+            String sql = "DELETE FROM ZaraAnns WHERE Username = ?";
+            PreparedStatement prep = con.prepareStatement(sql);
+
+            prep.setString(1, username); // condition to find the user
+
+            int rowsAffected = prep.executeUpdate();
+
+            if (rowsAffected > 0) {
+                System.out.println("User deleted successfully!");
+            } else {
+                System.out.println("No user found with the given username.");
+            }
+
+            prep.close();
+            con.close();
+        } catch (Exception e) {
+            System.out.println("Delete failed.");
+            e.printStackTrace();
+        }
+    }
+
+
+
+
     // Verification From Database
     public boolean verify(String username, String password){
         boolean isValid = false;
@@ -45,7 +109,7 @@ public class DataBase {
             // connection succeeded
             Connection con = DriverManager.getConnection(URL,USERNAME,PASSWORD);
             
-            String sql = "SELECT * FROM customer WHERE username=? AND password=?";
+            String sql = "SELECT * FROM ZaraAnns WHERE username=? AND password=?";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, password);
