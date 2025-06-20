@@ -1,5 +1,5 @@
 import java.sql.*;
-import java.util.ArrayList;
+
 public class database {
 	public final String URL = "jdbc:mysql://localhost:3306/car rental system"; // Your database URL
     public final String USERNAME = "root";  // Your database username
