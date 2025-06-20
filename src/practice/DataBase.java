@@ -2,7 +2,7 @@ package practice;
 import java.sql.*;
 
 public class DataBase {
-	public final String URL = "jdbc:mysql://localhost:3307/lab exam"; // Your database URL
+	public final String URL = "jdbc:mysql://localhost:3306/lab exam"; // Your database URL
     public final String USERNAME = "root";  // Your database username
     public final String PASSWORD = "";  // Your database password
     
