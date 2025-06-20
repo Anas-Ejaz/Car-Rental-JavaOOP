@@ -1,7 +1,7 @@
 import java.sql.*;
 
-public class DataBase {
-	public final String URL = "jdbc:mysql://localhost:3306/exam"; // Your database URL
+public class DataBas {
+	public final String URL = "jdbc:mysql://localhost:3306/lab exam"; // Your database URL
     public final String USERNAME = "root";  // Your database username
     public final String PASSWORD = "";  // Your database password
     
@@ -11,21 +11,21 @@ public class DataBase {
         try {
             Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
     
-            String sql = "INSERT INTO customer (Username, Password, Phone, Address) VALUES (?, ?, ?, ?)";
-            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            String sql = "INSERT INTO ZaraAnns (Username, Password, Phone, Address) VALUES (?, ?, ?, ?)";
+            PreparedStatement prep = con.preparedStatement(sql);
     
-            preparedStatement.setString(1, username);
-            preparedStatement.setString(2, password);
-            preparedStatement.setInt(3, phone);
-            preparedStatement.setString(4, address);
+            prep.setString(1, username);
+            prep.setString(2, password);
+            prep.setInt(3, phone);
+            prep.setString(4, address);
             
-            int rowsAffected = preparedStatement.executeUpdate();
+            int rowsAffected = prep.executeUpdate();
     
             if (rowsAffected > 0) {
                 System.out.println("User inserted successfully!");
             }
     
-            preparedStatement.close();
+            prep.close();
             con.close();
         } catch (Exception e) {
             System.out.println("Database connection failed or insert failed.");
