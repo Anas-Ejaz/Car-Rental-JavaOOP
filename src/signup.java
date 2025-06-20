@@ -90,8 +90,12 @@ public class signup {
             String user = userText.getText();
             String pass = new String(passwordText.getPassword());
             String confirmPass = new String(confirmPasswordText.getPassword());
+            String ad = addressField.getText();
+            int phoneNo = Integer.parseInt(phoneField.getText());
             
             if(pass.equals(confirmPass)){
+                database d = new database();
+                d.insertCustomer(user, pass, phoneNo, ad);
                 f.dispose();
                 login l = new login();
                 l.loginPage();
@@ -100,9 +104,19 @@ public class signup {
                 JOptionPane.showMessageDialog(f, "Password Mismatch");
             }
         });
+        JButton back= new JButton("Return");
+        back.setBounds(150, 345, 100, 30);
+        back.setForeground(Color.WHITE);
+        back.setBackground(Color.GREEN); 
+        signupPanel.add(back);
 
+        back.addActionListener(e->{
+            login l=new login();
+            l.loginPage();
+            f.dispose();
+
+        });
         f.setVisible(true);
-
     }
 
 }

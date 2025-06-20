@@ -34,17 +34,19 @@ public class database {
     }
 
 
-    public void insertUser(String username, String password) {
+    public void insertCustomer(String username, String password, int phone, String address) {
     
         try {
             Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
     
-            String sql = "INSERT INTO login (username, password) VALUES (?, ?)";
+            String sql = "INSERT INTO customer (Username, Password, Phone, Address) VALUES (?, ?, ?, ?)";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
     
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, password);
-    
+            preparedStatement.setInt(3, phone);
+            preparedStatement.setString(4, address);
+            
             int rowsAffected = preparedStatement.executeUpdate();
     
             if (rowsAffected > 0) {
@@ -58,5 +60,5 @@ public class database {
             e.printStackTrace();    
         }
     }
-    
+
 }
