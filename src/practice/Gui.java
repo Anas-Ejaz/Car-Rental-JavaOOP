@@ -74,11 +74,7 @@ public class Gui {
                     String email = strField2.getText();
                     String address = strField3.getText();
 
-                    // Placeholder for DB insertion
-                    System.out.println("ID: " + id);
-                    System.out.println("Name: " + name);
-                    System.out.println("Email: " + email);
-                    System.out.println("Address: " + address);
+                    
 
                     // Add your DB code here
                     JOptionPane.showMessageDialog(f, "Data sent successfully!");
@@ -91,8 +87,5 @@ public class Gui {
         f.setVisible(true);
     }
 
-    public static void main(String[] args) {
-        new Gui().guiForm();
-    }
 }
 
