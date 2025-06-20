@@ -1,11 +1,13 @@
 import java.sql.*;
 
-public class DataBas {
+public class DataBase {
 	public final String URL = "jdbc:mysql://localhost:3306/lab exam"; // Your database URL
     public final String USERNAME = "root";  // Your database username
     public final String PASSWORD = "";  // Your database password
     
 
+
+    // Insert into Database
     public void insert(String username, String password, int phone, String address) {// Insert jo jo k
     
         try {
@@ -33,7 +35,10 @@ public class DataBas {
         }
     }
 
-    public boolean verifyCustomer(String username, String password){
+
+
+    // Verification From Database
+    public boolean verify(String username, String password){
         boolean isValid = false;
         
         try {
