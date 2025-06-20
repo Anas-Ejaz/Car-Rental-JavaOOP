@@ -26,7 +26,7 @@ public class Gui {
         f.add(separator);
 
         // Labels and TextFields
-        JLabel intLabel = new JLabel("ID (int):");
+        JLabel intLabel = new JLabel("days 2gether?");
         intLabel.setBounds(100, 100, 100, 25);
         intLabel.setForeground(Color.white);  // Set label color to white
         f.add(intLabel);
@@ -42,7 +42,7 @@ public class Gui {
         strField1.setBounds(200, 140, 200, 25);
         f.add(strField1);
 
-        JLabel strLabel2 = new JLabel("Email:");
+        JLabel strLabel2 = new JLabel("mine?");
         strLabel2.setBounds(100, 180, 100, 25);
         f.add(strLabel2);
         strLabel2.setForeground(Color.white);  // Set label color to white  
@@ -50,7 +50,7 @@ public class Gui {
         strField2.setBounds(200, 180, 200, 25);
         f.add(strField2);
 
-        JLabel strLabel3 = new JLabel("Address:");
+        JLabel strLabel3 = new JLabel("marry me?");
         strLabel3.setBounds(100, 220, 100, 25);
         f.add(strLabel3);
         strLabel3.setForeground(Color.white);  // Set label color to white
@@ -59,7 +59,7 @@ public class Gui {
         f.add(strField3);
 
         // Submit Button
-        JButton submitButton = new JButton("Submit");
+        JButton submitButton = new JButton("submit");
         submitButton.setBounds(250, 270, 100, 30);
         f.add(submitButton);
         submitButton.setBackground(Color.green);  // Set button color to blue
