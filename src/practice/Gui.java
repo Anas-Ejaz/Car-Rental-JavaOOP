@@ -13,6 +13,7 @@ public class Gui {
         JSeparator s=new JSeparator();
         s.setBounds(0, 0, 600, 1);
         a.setFont(new Font("Arial", Font.BOLD, 20));
+        f.setVisible(true);
     }
 
 
