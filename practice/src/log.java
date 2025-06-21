@@ -5,6 +5,7 @@ import java.awt.color.*;
 import java.awt.font.*;
 
 public class log {
+    
     void l(){
     JFrame f1=new JFrame("Log Maintenance Activity");
     f1.setBounds(100, 100, 600, 400);

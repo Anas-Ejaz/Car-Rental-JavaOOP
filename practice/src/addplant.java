@@ -78,7 +78,7 @@ public class addplant {
 
     JButton save= new JButton("Save");
     save.setForeground(Color.white);
-    save.background(Color.green);
+    save.setBackground(Color.green);
     save.setBounds(200, 280, 100, 30);  
     f.add(save);
     save.addActionListener(new ActionListener() {
@@ -91,8 +91,9 @@ public class addplant {
                 JOptionPane.showMessageDialog(f, "Please fill in all fields", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            database db = new database();
-            db.addPlant(plantName, plantType, dateField.getText(), minTemp, maxTemp);
+            DataBase d = new DataBase();
+            d.insertPlant(plantName, plantType, minTemp, maxTemp, dateField.getText());
+
             System.out.println("Plant details saved:");
             System.out.println("Plant Name: " + plantName);
             System.out.println("Type: " + plantType);
@@ -104,7 +105,7 @@ public class addplant {
     f.add(save);
     JButton clear= new JButton("Clear");
     save.setForeground(Color.white);
-    save.background(Color.green);
+    save.setBackground(Color.green);
     save.setBounds(200, 280, 100, 30);  
     f.add(clear);
     clear.addActionListener(new ActionListener() {

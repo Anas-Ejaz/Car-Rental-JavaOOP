@@ -1,4 +1,4 @@
-public class main {
+public class exam {
     public static void main(String[] args) {
         
     
@@ -7,7 +7,7 @@ public class main {
       log l=new log();
     l.l();
     healthrep h=new healthrep();
-    h.healthReport();
+    // h.healthReport();
 
     }
 

@@ -1,64 +1,54 @@
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Date;
 
 public class DataBase {
-	public final String URL = "jdbc:mysql://localhost:3306/lab exam"; // Your database URL
-    public final String USERNAME = "root";  // Your database username
-    public final String PASSWORD = "";  // Your database password
-    
+    public final String URL = "jdbc:mysql://localhost:3306/lab exam";
+    public final String USERNAME = "root";
+    public final String PASSWORD = "";
 
-
-    // Insert into Database
-    public void insert(int days, String name, String mine, String marry) {// Insert jo jo k
-    
+    // Insert a new plant
+    void insertPlant(String name, String type, String mintemp, String maxtemp, String dateplanted) {
         try {
             Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-    
-            String sql = "INSERT INTO user (days, name, mine, marry) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO `add plants` (name, type, mintemp, maxtemp, dateplanted) VALUES (?, ?, ?, ?, ?)";
             PreparedStatement prep = con.prepareStatement(sql);
-    
-            prep.setInt(1, days);
-            prep.setString(2, name);
-            prep.setString(3, mine);
-            prep.setString(4, marry);
-            
+            prep.setString(1, name);
+            prep.setString(2, type);
+            prep.setString(3, mintemp);
+            prep.setString(4, maxtemp);
+            prep.setString(5, dateplanted);
             int rowsAffected = prep.executeUpdate();
-    
             if (rowsAffected > 0) {
-                System.out.println("User inserted successfully!");
+                System.out.println("Plant inserted successfully!");
             }
-    
             prep.close();
             con.close();
         } catch (Exception e) {
             System.out.println("Database connection failed or insert failed.");
-            e.printStackTrace();    
+            e.printStackTrace();
         }
     }
 
-
-
-
-    // Update Values In database
-    public void updateUser(String username, String newPassword, int newPhone, String newAddress) {
+    // Update plant info by name
+    public void updatePlant(String name, String newType, String newMintemp, String newMaxtemp, Date newDateplanted) {
         try {
             Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-
-            String sql = "UPDATE ZaraAnns SET Password = ?, Phone = ?, Address = ? WHERE Username = ?";
+            String sql = "UPDATE `add plants` SET type = ?, mintemp = ?, maxtemp = ?, dateplanted = ? WHERE name = ?";
             PreparedStatement prep = con.prepareStatement(sql);
-
-            prep.setString(1, newPassword);
-            prep.setInt(2, newPhone);
-            prep.setString(3, newAddress);
-            prep.setString(4, username); // condition to find the user
-
+            prep.setString(1, newType);
+            prep.setString(2, newMintemp);
+            prep.setString(3, newMaxtemp);
+            prep.setDate(4, newDateplanted);
+            prep.setString(5, name);
             int rowsAffected = prep.executeUpdate();
-
             if (rowsAffected > 0) {
-                System.out.println("User updated successfully!");
+                System.out.println("Plant updated successfully!");
             } else {
-                System.out.println("No user found with the given username.");
+                System.out.println("No plant found with the given name.");
             }
-
             prep.close();
             con.close();
         } catch (Exception e) {
@@ -67,29 +57,19 @@ public class DataBase {
         }
     }
 
-
-
-
-
-
-    // For Deletion of a row in DataBase
-    public void deleteUser(String username) {
+    // Delete plant by name
+    public void deletePlant(String name) {
         try {
             Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-
-            String sql = "DELETE FROM ZaraAnns WHERE Username = ?";
+            String sql = "DELETE FROM `add plants` WHERE name = ?";
             PreparedStatement prep = con.prepareStatement(sql);
-
-            prep.setString(1, username); // condition to find the user
-
+            prep.setString(1, name);
             int rowsAffected = prep.executeUpdate();
-
             if (rowsAffected > 0) {
-                System.out.println("User deleted successfully!");
+                System.out.println("Plant deleted successfully!");
             } else {
-                System.out.println("No user found with the given username.");
+                System.out.println("No plant found with the given name.");
             }
-
             prep.close();
             con.close();
         } catch (Exception e) {
@@ -98,36 +78,24 @@ public class DataBase {
         }
     }
 
-
-
-
-    // Verification From Database
-    public boolean verify(String username, String password){
+    // Verify plant by name and type (example usage)
+    public boolean verifyPlant(String name, String type) {
         boolean isValid = false;
-        
         try {
-            // connection succeeded
-            Connection con = DriverManager.getConnection(URL,USERNAME,PASSWORD);
-            
-            String sql = "SELECT * FROM ZaraAnns WHERE username=? AND password=?";
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+            String sql = "SELECT * FROM `add plants` WHERE name=? AND type=?";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
-            preparedStatement.setString(1, username);
-            preparedStatement.setString(2, password);
-
+            preparedStatement.setString(1, name);
+            preparedStatement.setString(2, type);
             ResultSet resultSet = preparedStatement.executeQuery();
-
             if (resultSet.next()) {
                 isValid = true;
             }
-
             preparedStatement.close();
             con.close();
-
         } catch (Exception e) {
             System.out.println("Database connection failed");
         }
-
         return isValid;
     }
-
 }
