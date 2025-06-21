@@ -199,7 +199,6 @@ public class addplant {
         f.add(updateBtn);
 
         updateBtn.addActionListener(e -> {
-            try {
                 String nameVal = nameField.getText();
                 String typeVal = (String) typeBox.getSelectedItem();
                 int minTemp = Integer.parseInt(minTempField.getText());
@@ -214,10 +213,6 @@ public class addplant {
                 DataBase d = new DataBase();
                 d.updatePlant(nameVal, date, minTemp, maxTemp, date); // Implement this method
                 JOptionPane.showMessageDialog(f, "Plant updated successfully");
-
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(f, "Please enter valid numbers", "Error", JOptionPane.ERROR_MESSAGE);
-            }
         });
 
         f.setVisible(true);
