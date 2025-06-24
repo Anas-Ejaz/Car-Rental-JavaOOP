@@ -1,7 +1,7 @@
 import java.sql.*;
 
 public class database {
-	public final String URL = "jdbc:mysql://localhost:3307/car rental system"; // Your database URL
+	public final String URL = "jdbc:mysql://localhost:3306/car rental system"; // Your database URL
     public final String USERNAME = "root";  // Your database username
     public final String PASSWORD = "";  // Your database password
     
@@ -58,14 +58,14 @@ public class database {
         }
     }
 
-    public boolean verifyCustomer(String username, String password){
+    public boolean signUp(String username, String password){
         boolean isValid = false;
         
         try {
             // connection succeeded
             Connection con = DriverManager.getConnection(URL,USERNAME,PASSWORD);
             
-            String sql = "SELECT * FROM customer WHERE username=? AND password=?";
+            String sql = "SELECT * FROM signup WHERE username=? AND password=?";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, password);
@@ -111,5 +111,56 @@ public String addcars(String name, String plateno, String brand, int model, int 
             return "Car Insertion failed";
         }
     }
+
+    public String viewcars(){
+        try{
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+            String sql = "SELECT * FROM cars";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            
+            StringBuilder result = new StringBuilder();
+            while (resultSet.next()) {
+                result.append("Name: ").append(resultSet.getString("name"))
+                      .append("\nPlate No: ").append(resultSet.getString("plateno"))
+                      .append("\nBrand: ").append(resultSet.getString("brand"))
+                      .append("\nModel: ").append(resultSet.getInt("model"))
+                      .append("\nEngine No: ").append(resultSet.getInt("engno"))
+                      .append("\nColor: ").append(resultSet.getString("color"))
+                      .append("\nRate: ").append(resultSet.getInt("rate")).append("\n\n\n");
+            }
+            
+            preparedStatement.close();
+            con.close();
+            
+            return result.toString();
+        }catch(Exception e){
+            return "No Cars Found";
+        }
+    }
+
+    public String deleteCars(String plateno) {
+        try {
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+            
+            String sql = "DELETE FROM cars WHERE plateno = ?";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            preparedStatement.setString(1, plateno);
+            
+            int rowsAffected = preparedStatement.executeUpdate();
+            
+            preparedStatement.close();
+            con.close();
+
+            if (rowsAffected > 0) {
+                return "Car deleted successfully.";
+            } else {
+                return "No car found with the given name.";
+            }
+        } catch (Exception e) {
+            return "Car deletion failed.";
+        }
+    }
+
 
 }

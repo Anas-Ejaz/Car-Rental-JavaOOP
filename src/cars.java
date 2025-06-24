@@ -47,11 +47,21 @@ public class cars {
         viewcars.setBackground(Color.green);
         a.add(viewcars);
 
+        viewcars.addActionListener(e->{
+            viewcars();
+            a.dispose();
+        });
+
         JButton deletecars=new JButton("Delete Cars");
         deletecars.setBounds(60,240, 110, 30);
         deletecars.setForeground(Color.white);
         deletecars.setBackground(Color.green);
         a.add(deletecars);
+
+        deletecars.addActionListener(e->{
+            deletecars();
+            a.dispose();
+        }); 
 
         JButton back=new JButton("Return");
         back.setBounds(620,400, 110, 30);
@@ -168,11 +178,32 @@ public class cars {
             String n1=nameField.getText();
             String n2=nameplateField.getText();
             String n3=brandField.getText();
-            int n4= Integer.parseInt(modelField.getText());
-            int n5=Integer.parseInt(engNoField.getText());
             String n6=colorField.getText();
-            int n7=Integer.parseInt(rateField.getText());
         
+            int n4, n5, n7;
+
+            try {
+                n4 = Integer.parseInt(modelField.getText());
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(a, "Please enter a valid number for Model Year.");
+                return;
+            }
+
+            try {
+                n5 = Integer.parseInt(engNoField.getText());
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(a, "Please enter a valid number for Engine Number.");
+                return;
+            }
+
+            try {
+                n7 = Integer.parseInt(rateField.getText());
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(a, "Please enter a valid number for Rate.");
+                return;
+            }
+
+
             database db=new database();
             String exceptionstr= db.addcars(n1, n2, n3, n4, n5, n6, n7);
             JOptionPane.showMessageDialog(a, exceptionstr);
@@ -193,4 +224,136 @@ public class cars {
         });
     }
     
+    void viewcars(){
+        JFrame a= new JFrame("View Cars");
+        a.setBounds(400, 120, 800, 500);
+        a.setBackground(Color.BLACK);
+        a.setLayout(null);
+
+        ImageIcon backgroundImg = new ImageIcon("src\\carbg.jpg");
+        JLabel background = new JLabel(backgroundImg);
+        background.setBounds(400, 120, 800, 500);
+        a.setContentPane(background);
+
+        JLabel posh= new JLabel("POSH");
+        posh.setBounds(20, 0, 250 , 50);
+        posh.setFont(new Font("georgia", Font.BOLD, 30));
+        posh.setForeground(Color.white);
+        a.add(posh);
+        
+        JSeparator sep= new JSeparator();
+        sep.setBounds(21, 40, 96, 10); 
+        sep.setForeground(Color.yellow);
+        a.add(sep);
+
+        JLabel car= new JLabel("Car Rental Management System");
+        car.setBounds(20, 35, 350, 50);
+        car.setFont(new Font ("georgia", Font.PLAIN, 15));
+        car.setForeground(Color.white);
+        a.add(car);
+        
+        a.setVisible(true);
+        
+        database db=new database();
+        String data = db.viewcars();
+        
+        JTextArea displayArea = new JTextArea(30, 70);
+        displayArea.setEditable(false);
+        displayArea.setFont(new Font("georgia", Font.PLAIN, 16));
+        displayArea.setText(data);
+
+        JScrollPane scrollPane = new JScrollPane(displayArea);
+        scrollPane.setBounds(60, 90, 600, 300);
+        a.add(scrollPane);  
+
+        JButton back=new JButton("Return");
+        back.setBounds(620,400, 110, 30);
+        back.setForeground(Color.white);
+        back.setBackground(Color.green);
+        a.add(back);
+        back.addActionListener(e->{
+            car();
+            a.dispose();
+        });
+    }
+
+    void deletecars(){
+        JFrame a= new JFrame("Delete Cars");
+        a.setBounds(400, 120, 800, 500);
+        a.setBackground(Color.BLACK);
+        a.setLayout(null);
+
+        ImageIcon backgroundImg = new ImageIcon("src\\carbg.jpg");
+        JLabel background = new JLabel(backgroundImg);
+        background.setBounds(400, 120, 800, 500);
+        a.setContentPane(background);
+
+        JLabel posh= new JLabel("POSH");
+        posh.setBounds(20, 0, 250 , 50);
+        posh.setFont(new Font("georgia", Font.BOLD, 30));
+        posh.setForeground(Color.white);
+        a.add(posh);
+        
+        JSeparator sep= new JSeparator();
+        sep.setBounds(21, 40, 96, 10); 
+        sep.setForeground(Color.yellow);
+        a.add(sep);
+
+        JLabel car= new JLabel("Car Rental Management System");
+        car.setBounds(20, 35, 350, 50);
+        car.setFont(new Font ("georgia", Font.PLAIN, 15));
+        car.setForeground(Color.white);
+        a.add(car);
+        
+        a.setVisible(true);
+
+        database db=new database();
+        String data = db.viewcars();
+        
+        JTextArea displayArea = new JTextArea(30, 70);
+        displayArea.setEditable(false);
+        displayArea.setFont(new Font("georgia", Font.PLAIN, 16));
+        displayArea.setText(data);
+
+        JScrollPane scrollPane = new JScrollPane(displayArea);
+        scrollPane.setBounds(60, 90, 300, 200);
+        a.add(scrollPane);  
+
+
+        JLabel plateno = new JLabel("Plate No:");
+        plateno.setBounds(60, 310, 100, 30);
+        plateno.setForeground(Color.white);
+        a.add(plateno);
+
+        JTextField platenoField = new JTextField();
+        platenoField.setBounds(160, 310, 150, 30);
+        a.add(platenoField);
+        JButton delete=new JButton("Delete Car");
+        delete.setBounds(620 ,350, 110, 30);
+        delete.setForeground(Color.white);
+        delete.setBackground(Color.green);
+        a.add(delete);
+
+        delete.addActionListener(e->{
+            String n1=platenoField.getText();
+            String exceptionstr= db.deleteCars(n1);
+
+            if(exceptionstr.equals("No car found with the given plateno.")){
+                JOptionPane.showMessageDialog(a, "No car found with the given Plate No.");
+                return;
+            }
+
+            JOptionPane.showMessageDialog(a, exceptionstr);
+        });
+
+        JButton back=new JButton("Return");
+        back.setBounds(620,400, 110, 30);
+        back.setForeground(Color.white);
+        back.setBackground(Color.green);
+        a.add(back);
+        back.addActionListener(e->{
+            car();
+            a.dispose();
+        });
+    }
 }
