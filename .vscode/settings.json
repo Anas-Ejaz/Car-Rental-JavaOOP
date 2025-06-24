@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
     "workbench.colorCustomizations": {
         "activityBar.activeBackground": "#d07aeb",
         "activityBar.background": "#d07aeb",
@@ -20,3 +21,11 @@
     },
     "peacock.color": "#c04ee4"
 }
+=======
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar"
+    ]
+}
+>>>>>>> e4a8ca5a714d821c47c9b48e2458d2ab1026d076

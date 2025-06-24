@@ -48,17 +48,17 @@ public class employee{
         ViewEmployee.setBackground(Color.green);
         a.add(ViewEmployee);
                 ViewEmployee.addActionListener(e->{
-            ViewEmployee();
+            // ViewEmployee();
             a.dispose();
         });
 
-        JButton DelereEmployee=new JButton("Delete Employee");
-        DelereEmployee.setBounds(60,240, 110, 30);
-        DelereEmployee.setForeground(Color.white);
-        DelereEmployee.setBackground(Color.green);
-        a.add(DelereEmployee);
-        deleteEmp.addActionListener(e->{
-            deleteEmp();
+        JButton DeleteEmployee=new JButton("Delete Employee");
+        DeleteEmployee.setBounds(60,240, 110, 30);
+        DeleteEmployee.setForeground(Color.white);
+        DeleteEmployee.setBackground(Color.green);
+        a.add(DeleteEmployee);
+        DeleteEmployee.addActionListener(e->{
+            // deleteEmp();
             a.dispose();
         }); 
 
