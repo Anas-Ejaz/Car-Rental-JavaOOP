@@ -1,7 +1,7 @@
 import java.sql.*;
 
 public class database {
-	public final String URL = "jdbc:mysql://localhost:3306/car rental system"; // Your database URL
+	public final String URL = "jdbc:mysql://localhost:3307/car rental system"; // Your database URL
     public final String USERNAME = "root";  // Your database username
     public final String PASSWORD = "";  // Your database password
     
@@ -34,12 +34,12 @@ public class database {
     }
 
 
-    public void insertCustomer(String username, String password, int phone, String address) {
+    public String signUp(String username, String password, int phone, String address) {
     
         try {
             Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
     
-            String sql = "INSERT INTO customer (Username, Password, Phone, Address) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO signup (Username, Password, Phone, Address) VALUES (?, ?, ?, ?)";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
     
             preparedStatement.setString(1, username);
@@ -49,15 +49,12 @@ public class database {
             
             int rowsAffected = preparedStatement.executeUpdate();
     
-            if (rowsAffected > 0) {
-                System.out.println("User inserted successfully!");
-            }
-    
             preparedStatement.close();
             con.close();
+
+            return "User added successfully";
         } catch (Exception e) {
-            System.out.println("Database connection failed or insert failed.");
-            e.printStackTrace();    
+            return "Insertion failed";
         }
     }
 
@@ -87,6 +84,32 @@ public class database {
         }
 
         return isValid;
+    }
+public String addcars(String name, String plateno, String brand, int model, int engno, String color, int rate ) {
+    
+        try {
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+    
+            String sql = "INSERT INTO cars (name, plateno, brand, model, engno, color, rate ) VALUES (?, ?, ?, ?, ? ,? ,?)";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+    
+            preparedStatement.setString(1, name);
+            preparedStatement.setString(2, plateno);
+            preparedStatement.setString(3, brand);
+            preparedStatement.setInt(4, model);
+            preparedStatement.setInt(5, engno);
+            preparedStatement.setString(6, color);
+            preparedStatement.setInt(7, rate);
+            
+            int rowsAffected = preparedStatement.executeUpdate();
+    
+            preparedStatement.close();
+            con.close();
+
+            return "Car added successfully";
+        } catch (Exception e) {
+            return "Car Insertion failed";
+        }
     }
 
 }

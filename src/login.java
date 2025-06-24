@@ -78,6 +78,8 @@ public class login {
                 f.dispose();
                 admin a= new admin(); 
                 a.adminPortal();
+            } else if (d.verifyCustomer(user, pass)) {
+
             } else {
                 JOptionPane.showMessageDialog(f, "Login Failed");
             }

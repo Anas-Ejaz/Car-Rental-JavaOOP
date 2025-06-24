@@ -133,31 +133,21 @@ public class employee{
         SalaryField.setBounds(160, 200, 150, 30); 
         a.add(SalaryField);
 
-        JLabel HireDate= new JLabel("Hire Date:");
-        HireDate.setBounds(60, 255, 100, 30);
-        HireDate.setForeground(Color.white);
-        a.add(HireDate);
-        JTextField HireDateField = new JTextField();
-        HireDateField.setBounds(160, 255, 150, 30); 
-        a.add(HireDateField);
-
         JLabel Designation= new JLabel("Designation:");
-        Designation.setBounds(60, 310, 100, 30);
+        Designation.setBounds(60, 255, 100, 30);
         Designation.setForeground(Color.white);
         a.add(Designation);
         JTextField DesignationField = new JTextField();
-        DesignationField.setBounds(160, 310, 150, 30); 
+        DesignationField.setBounds(160, 255, 150, 30); 
         a.add(DesignationField);
 
         JLabel Phone = new JLabel("Phone:");
-        Phone.setBounds(60, 365, 100, 30);
+        Phone.setBounds(60, 310, 100, 30);
         Phone.setForeground(Color.white);
         a.add(Phone);
         JTextField PhoneField = new JTextField();
-        PhoneField.setBounds(160, 365, 150, 30); 
+        PhoneField.setBounds(160, 310, 150, 30);
         a.add(PhoneField);
-
-    
 
         JButton back=new JButton("Return");
         back.setBounds(620,400, 110, 30);

@@ -71,6 +71,8 @@ public class cars {
     carportal.setBackground(Color.green);
     a.add(carportal);
     }
+
+    //addcar
      void addcars(){
         JFrame a= new JFrame("Add Cars");
         a.setBounds(400, 120, 800, 500);
@@ -100,12 +102,6 @@ public class cars {
         a.add(car);
         
         a.setVisible(true);
-
-        JButton add=new JButton("Add Car");
-        add.setBounds(620 ,350, 110, 30);
-        add.setForeground(Color.white);
-        add.setBackground(Color.green);
-        a.add(add);
 
         JLabel name = new JLabel("Name:");
         name.setBounds(60, 90, 100, 30);
@@ -155,13 +151,34 @@ public class cars {
         colorField.setBounds(160, 365, 150, 30); 
         a.add(colorField);
 
-        JLabel price= new JLabel("Price:");
-        price.setBounds(60, 420, 100, 30); 
-        price.setForeground(Color.white);
-        a.add(price);
-        JTextField priceField = new JTextField();
-        priceField.setBounds(160, 420, 150, 30); 
-        a.add(priceField);
+        JLabel rate= new JLabel("Rate(per/h):");
+        rate.setBounds(60, 420, 100, 30); 
+        rate.setForeground(Color.white);
+        a.add(rate);
+        JTextField rateField = new JTextField();
+        rateField.setBounds(160, 420, 150, 30); 
+        a.add(rateField);
+
+        JButton add=new JButton("Add Car");
+        add.setBounds(620 ,350, 110, 30);
+        add.setForeground(Color.white);
+        add.setBackground(Color.green);
+        a.add(add);
+        add.addActionListener(e->{
+            String n1=nameField.getText();
+            String n2=nameplateField.getText();
+            String n3=brandField.getText();
+            int n4= Integer.parseInt(modelField.getText());
+            int n5=Integer.parseInt(engNoField.getText());
+            String n6=colorField.getText();
+            int n7=Integer.parseInt(rateField.getText());
+        
+            database db=new database();
+            String exceptionstr= db.addcars(n1, n2, n3, n4, n5, n6, n7);
+            JOptionPane.showMessageDialog(a, exceptionstr);
+
+        });
+
     
 
         JButton back=new JButton("Return");

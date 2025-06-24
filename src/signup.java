@@ -95,11 +95,11 @@ public class signup {
             
             if(pass.equals(confirmPass)){
                 database d = new database();
-                d.insertCustomer(user, pass, phoneNo, ad);
+                String exceptionStr = d.signUp(user, pass, phoneNo, ad);
                 f.dispose();
                 login l = new login();
                 l.loginPage();
-                JOptionPane.showMessageDialog(f, "SignUp Successful");
+                JOptionPane.showMessageDialog(f, exceptionStr);
             } else {
                 JOptionPane.showMessageDialog(f, "Password Mismatch");
             }
