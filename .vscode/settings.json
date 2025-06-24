@@ -1,31 +1,8 @@
 {
-<<<<<<< HEAD
-    "workbench.colorCustomizations": {
-        "activityBar.activeBackground": "#d07aeb",
-        "activityBar.background": "#d07aeb",
-        "activityBar.foreground": "#15202b",
-        "activityBar.inactiveForeground": "#15202b99",
-        "activityBarBadge.background": "#f2e2ac",
-        "activityBarBadge.foreground": "#15202b",
-        "commandCenter.border": "#15202b99",
-        "sash.hoverBorder": "#d07aeb",
-        "statusBar.background": "#c04ee4",
-        "statusBar.foreground": "#15202b",
-        "statusBarItem.hoverBackground": "#b022dd",
-        "statusBarItem.remoteBackground": "#c04ee4",
-        "statusBarItem.remoteForeground": "#15202b",
-        "titleBar.activeBackground": "#c04ee4",
-        "titleBar.activeForeground": "#15202b",
-        "titleBar.inactiveBackground": "#c04ee499",
-        "titleBar.inactiveForeground": "#15202b99"
-    },
-    "peacock.color": "#c04ee4"
-}
-=======
     "java.project.sourcePaths": ["src"],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
         "lib/**/*.jar"
     ]
 }
->>>>>>> e4a8ca5a714d821c47c9b48e2458d2ab1026d076
+    

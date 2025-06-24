@@ -5,7 +5,7 @@ import java.awt.color.*;
 import javax.swing.event.*;
 public class employee{
     void Employee(){
-         JFrame a= new JFrame("Posh Rental System");
+        JFrame a= new JFrame("Posh Rental System");
         a.setBounds(400, 120, 800, 500);
         a.setBackground(Color.BLACK);
         a.setLayout(null);
