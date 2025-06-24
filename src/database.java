@@ -58,7 +58,7 @@ public class database {
         }
     }
 
-    public boolean signUp(String username, String password){
+    public boolean signUpVerify(String username, String password){
         boolean isValid = false;
         
         try {
@@ -159,6 +159,106 @@ public String addcars(String name, String plateno, String brand, int model, int 
         } catch (Exception e) {
             return "Car deletion failed.";
         }
+    }
+//idhr sy employee
+public String addemp(String name, int ID, int salary, String designation, int phone ) {
+    
+        try {
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+    
+            String sql = "INSERT INTO employee (name, ID, salary, designation, phone) VALUES (?, ?, ?, ?, ?)";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+    
+            preparedStatement.setString(1, name);
+            preparedStatement.setInt(2, ID);
+            preparedStatement.setInt(3, salary);
+            preparedStatement.setString(4, designation);
+            preparedStatement.setInt(5, phone);
+            
+            int rowsAffected = preparedStatement.executeUpdate();
+    
+            preparedStatement.close();
+            con.close();
+            
+            return "Employee added successfully";
+        } catch (Exception e) {
+            return "Employee Insertion failed";
+        }
+    }
+    
+    public String viewemp(){
+        try{
+                    
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+            String sql = "SELECT * FROM employee";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+                            
+            StringBuilder result = new StringBuilder();
+            while (resultSet.next()) {
+            result.append("Name: ").append(resultSet.getString("name"))
+            .append("\nID: ").append(resultSet.getInt("ID"))
+            .append("\nSalary: ").append(resultSet.getInt("salary"))
+            .append("\nDesignation: ").append(resultSet.getString("designation"))
+            .append("\nPhone: ").append(resultSet.getInt("Phone")).append("\n\n\n");
+         }
+                    
+            preparedStatement.close();
+            con.close();
+            
+            return result.toString();
+        }catch(Exception e){
+            return "No Employees Found";
+        }
+    }
+
+    public String deleteemp(int ID) {
+        try {
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+            
+            String sql = "DELETE FROM employee WHERE ID = ?";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            preparedStatement.setInt(1, ID);
+            
+            int rowsAffected = preparedStatement.executeUpdate();
+            
+            preparedStatement.close();
+            con.close();
+
+            if (rowsAffected > 0) {
+                return "Employee deleted successfully.";
+            } else {
+                return "No Employee found with the given ID.";
+            }
+        } catch (Exception e) {
+            return "Employee deletion failed.";
+        }
+    }
+    public boolean customerVerify(String username, String password){
+        boolean isValid = false;
+        
+        try {
+            Connection con = DriverManager.getConnection(URL,USERNAME,PASSWORD);
+            
+            String sql = "SELECT * FROM customer WHERE username=? AND password=?";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            preparedStatement.setString(1, username);
+            preparedStatement.setString(2, password);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            if (resultSet.next()) {
+                isValid = true;
+            }
+
+            preparedStatement.close();
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println("Database connection failed");
+        }
+
+        return isValid;
     }
 
 

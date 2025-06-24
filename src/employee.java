@@ -48,7 +48,7 @@ public class employee{
         ViewEmployee.setBackground(Color.green);
         a.add(ViewEmployee);
                 ViewEmployee.addActionListener(e->{
-            ViewEmployee();
+            viewemployee();
             a.dispose();
         });
 
@@ -58,7 +58,7 @@ public class employee{
         DeleteEmployee.setBackground(Color.green);
         a.add(DeleteEmployee);
         DeleteEmployee.addActionListener(e->{
-            // deleteEmp();
+            deleteemp();
             a.dispose();
         }); 
 
@@ -110,13 +110,8 @@ public class employee{
         a.add(car);
         
         a.setVisible(true);
-
-        JButton add=new JButton("Add Employee");
-        add.setBounds(620 ,350, 110, 30);
-        add.setForeground(Color.white);
-        add.setBackground(Color.green);
-        a.add(add);
-
+        
+        
         JLabel name = new JLabel("Name:");
         name.setBounds(60, 90, 100, 30);
         name.setForeground(Color.white);
@@ -125,13 +120,13 @@ public class employee{
         nameField.setBounds(160, 90, 150, 30); 
         a.add(nameField);
 
-        JLabel age = new JLabel("Age:");
-        age.setBounds(60, 145, 100, 30);
-        age.setForeground(Color.white);
-        a.add(age);
-        JTextField ageField = new JTextField();
-        ageField.setBounds(160, 145, 150, 30); 
-        a.add(ageField);
+        JLabel ID = new JLabel("ID:");
+        ID.setBounds(60, 145, 100, 30);
+        ID.setForeground(Color.white);
+        a.add(ID);
+        JTextField IDField = new JTextField();
+        IDField.setBounds(160, 145, 150, 30); 
+        a.add(IDField);
     
         JLabel Salary = new JLabel("Salary:");
         Salary.setBounds(60, 200, 100, 30);
@@ -167,6 +162,43 @@ public class employee{
             Employee();
             a.dispose();
         });
+        
+                JButton add=new JButton("Add Employee");
+                add.setBounds(620 ,350, 110, 30);
+                add.setForeground(Color.white);
+                add.setBackground(Color.green);
+                a.add(add);
+                    add.addActionListener(e->{
+                    String Name=nameField.getText();
+                    String designation=DesignationField.getText();
+                
+                    int id, salary, phone;
+        
+                    try {
+                        id = Integer.parseInt(IDField.getText());
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(a, "Please enter a valid number for ID.");
+                        return;
+                    }
+
+                    try {
+                        phone = Integer.parseInt(PhoneField.getText());
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(a, "Please enter a valid number for phone number.");
+                        return;
+                    }
+                    
+                    try {
+                        salary = Integer.parseInt(SalaryField.getText());
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(a, "Please enter a valid number for Salary.");
+                        return;
+                    }
+                    database db=new database();
+                    String exceptionstr= db.addemp(Name, id, salary, designation, phone);
+                    JOptionPane.showMessageDialog(a, exceptionstr);
+        
+                });
     }
     void viewemployee(){
         JFrame a= new JFrame("View employee");
@@ -197,9 +229,9 @@ public class employee{
         a.add(car);
         
         a.setVisible(true);
-       //error 
+    
         database db=new database();
-        String data = db.viewemployee();
+        String data = db.viewemp();
         
         JTextArea displayArea = new JTextArea(30, 70);
         displayArea.setEditable(false);
@@ -208,8 +240,98 @@ public class employee{
 
         JScrollPane scrollPane = new JScrollPane(displayArea);
         scrollPane.setBounds(60, 90, 600, 300);
-        a.add(scrollPane);  
-
+        a.add(scrollPane); 
+        
+        JButton back=new JButton("Return");
+        back.setBounds(620,400, 110, 30);
+        back.setForeground(Color.white);
+        back.setBackground(Color.green);
+        a.add(back);
+        back.addActionListener(e->{
+            Employee();
+            a.dispose();
+        });
     
 }
+    void deleteemp(){
+        JFrame a= new JFrame("Delete Cars");
+        a.setBounds(400, 120, 800, 500);
+        a.setBackground(Color.BLACK);
+        a.setLayout(null);
+
+        ImageIcon backgroundImg = new ImageIcon("src\\carbg.jpg");
+        JLabel background = new JLabel(backgroundImg);
+        background.setBounds(400, 120, 800, 500);
+        a.setContentPane(background);
+
+        JLabel posh= new JLabel("POSH");
+        posh.setBounds(20, 0, 250 , 50);
+        posh.setFont(new Font("georgia", Font.BOLD, 30));
+        posh.setForeground(Color.white);
+        a.add(posh);
+        
+        JSeparator sep= new JSeparator();
+        sep.setBounds(21, 40, 96, 10); 
+        sep.setForeground(Color.yellow);
+        a.add(sep);
+
+        JLabel car= new JLabel("Car Rental Management System");
+        car.setBounds(20, 35, 350, 50);
+        car.setFont(new Font ("georgia", Font.PLAIN, 15));
+        car.setForeground(Color.white);
+        a.add(car);
+        
+        a.setVisible(true);
+
+        database db=new database();
+        String data = db.viewemp();
+        
+        JTextArea displayArea = new JTextArea(30, 70);
+        displayArea.setEditable(false);
+        displayArea.setFont(new Font("georgia", Font.PLAIN, 16));
+        displayArea.setText(data);
+
+        JScrollPane scrollPane = new JScrollPane(displayArea);
+        scrollPane.setBounds(60, 90, 300, 200);
+        a.add(scrollPane);  
+
+
+        JLabel ID = new JLabel("ID:");
+        ID.setBounds(60, 310, 100, 30);
+        ID.setForeground(Color.white);
+        a.add(ID);
+
+        JTextField IDField = new JTextField();
+        IDField.setBounds(160, 310, 150, 30);
+        a.add(IDField);
+        JButton delete=new JButton("Delete Employee");
+        delete.setBounds(620 ,350, 110, 30);
+        delete.setForeground(Color.white);
+        delete.setBackground(Color.green);
+        a.add(delete);
+
+        delete.addActionListener(e->{
+            int id=Integer.parseInt(IDField.getText());
+            String exceptionstr= db.deleteemp(id);
+
+            if(exceptionstr.equals("No Employee found with the given ID.")){
+                JOptionPane.showMessageDialog(a, "No Employee found with the given ID.");
+                return;
+            }
+
+            JOptionPane.showMessageDialog(a, exceptionstr);
+            Employee();
+        });
+
+        JButton back=new JButton("Return");
+        back.setBounds(620,400, 110, 30);
+        back.setForeground(Color.white);
+        back.setBackground(Color.green);
+        a.add(back);
+        back.addActionListener(e->{
+            Employee();
+            a.dispose();
+        });
+    }
+
 }

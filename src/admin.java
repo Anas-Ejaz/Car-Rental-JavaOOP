@@ -10,12 +10,9 @@ public class admin {
         a.setLayout(null);
 
         ImageIcon backgroundImg = new ImageIcon("src\\carbg.jpg"); // Use PNG or JPG
-
-        // 2. Create JLabel with image
         JLabel background = new JLabel(backgroundImg);
         background.setBounds(400, 120, 800, 500);
 
-        // 3. Add it to frame
         a.setContentPane(background);
 
         JLabel posh= new JLabel("POSH");
@@ -63,7 +60,7 @@ public class admin {
             e1.Employee();
             a.dispose();
         });
-
+        
         JButton back=new JButton("Return");
         back.setBounds(620,400, 110, 30);
         back.setForeground(Color.white);
