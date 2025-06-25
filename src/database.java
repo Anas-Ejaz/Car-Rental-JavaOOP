@@ -1,7 +1,7 @@
 import java.sql.*;
 
 public class database {
-	public final String URL = "jdbc:mysql://localhost:3306/car rental system"; // Your database URL
+	public final String URL = "jdbc:mysql://localhost:3307/car rental system"; // Your database URL
     public final String USERNAME = "root";  // Your database username
     public final String PASSWORD = "";  // Your database password
     
@@ -58,7 +58,7 @@ public class database {
         }
     }
 
-    public boolean signUpVerify(String username, String password){
+    public boolean verifyCustomer(String username, String password){
         boolean isValid = false;
         
         try {
@@ -234,16 +234,16 @@ public String addemp(String name, int ID, int salary, String designation, int ph
             return "Employee deletion failed.";
         }
     }
-    public boolean customerVerify(String username, String password){
-        boolean isValid = false;
+    
+    boolean returnCar(String plateNo) {
+         boolean isValid = false;
         
         try {
             Connection con = DriverManager.getConnection(URL,USERNAME,PASSWORD);
             
-            String sql = "SELECT * FROM customer WHERE username=? AND password=?";
+            String sql = "SELECT * FROM cars WHERE plateNo=?";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
-            preparedStatement.setString(1, username);
-            preparedStatement.setString(2, password);
+            preparedStatement.setString(1, plateNo);
 
             ResultSet resultSet = preparedStatement.executeQuery();
 
@@ -261,5 +261,89 @@ public String addemp(String name, int ID, int salary, String designation, int ph
         return isValid;
     }
 
+
+    public String bill(String Username, String Password, String plateNo, int renthours){
+        try{        
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+            String sql = "SELECT Username,Phone,Address FROM signup where Username=? and Password=?";
+            String sql2 = "SELECT name,plateNo,model,color,rate FROM cars where plateNo=?";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            preparedStatement.setString(1, Username);
+            preparedStatement.setString(2, Password);
+            
+            PreparedStatement preparedStatement2 = con.prepareStatement(sql2);
+            preparedStatement2.setString(1, plateNo);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            ResultSet resultSet2 = preparedStatement2.executeQuery();
+                            
+            StringBuilder result = new StringBuilder();
+            if (resultSet.next()) {
+                result.append("Customer Name: ").append(resultSet.getString("Username"))
+                .append("\nPhone: ").append(resultSet.getInt("Phone"))
+                .append("\nAddress: ").append(resultSet.getString("Address")).append("\n\n");
+            }
+
+            if (resultSet2.next()) {
+                result.append("=========== Car Info ===========\n");
+                result.append("Car Name: ").append(resultSet2.getString("name")).append("\n");
+                result.append("Plate No: ").append(resultSet2.getString("plateNo")).append("\n");
+                result.append("Model: ").append(resultSet2.getString("model")).append("\n");
+                result.append("Color: ").append(resultSet2.getString("color")).append("\n");
+                result.append("Rate per Hour: ").append(resultSet2.getInt("rate")).append("\n\n");
+                result.append("Total Price: ").append(renthours*resultSet2.getInt("rate"));
+            } 
+                    
+            preparedStatement.close();
+            con.close();
+            
+            return result.toString();
+        }catch(Exception e){
+            return "No Record Found";
+        }
+    }
+
+    public String addtransaction(String data){
+        
+        try {
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+    
+            String sql = "INSERT INTO transaction (data) VALUES (?)";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+    
+            preparedStatement.setString(1, data);
+            
+            int rowsAffected = preparedStatement.executeUpdate();
+    
+            preparedStatement.close();
+            con.close();
+
+            return "Approved successfully";
+        } catch (Exception e) {
+            return "Order Cancelled";
+        }
+    }
+
+    public String viewTransaction(){
+         try{
+                    
+            Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+            String sql = "SELECT * FROM transaction";
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+                            
+            StringBuilder result = new StringBuilder();
+            while (resultSet.next()) {
+            result.append(resultSet.getString("data")).append("\n\n\n");
+            }
+                    
+            preparedStatement.close();
+            con.close();
+            
+            return result.toString();
+        }catch(Exception e){
+            return "No Transactions Found";
+        }
+    } 
 
 }

@@ -49,6 +49,12 @@ public class admin {
         transaction.setBackground(Color.green);
         a.add(transaction);
 
+        transaction.addActionListener(e->{
+            a.dispose();
+            transactionn t = new transactionn();
+            t.transactionPortal();
+        });
+
         JButton employee=new JButton("Employee");
         employee.setBounds(60,240, 110, 30);
         employee.setForeground(Color.white);

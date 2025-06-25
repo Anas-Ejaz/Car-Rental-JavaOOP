@@ -78,10 +78,10 @@ public class login {
                 f.dispose();
                 admin a= new admin(); 
                 a.adminPortal();
-            } else if (d.signUpVerify(user, pass)) {
+            } else if (d.verifyCustomer(user, pass)) {
                 JOptionPane.showMessageDialog(f, "Login Successful");
                 f.dispose();
-                customer c = new customer();
+                customer c = new customer(user, pass);
                 c.customerPortal();
             } else {
                 JOptionPane.showMessageDialog(f, "Login Failed");
