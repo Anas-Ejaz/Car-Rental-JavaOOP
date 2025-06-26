@@ -9,7 +9,7 @@ public class admin {
         a.setBackground(Color.BLACK);
         a.setLayout(null);
 
-        ImageIcon backgroundImg = new ImageIcon("src\\carbg.jpg"); // Use PNG or JPG
+        ImageIcon backgroundImg = new ImageIcon("src\\carbg.jpg"); 
         JLabel background = new JLabel(backgroundImg);
         background.setBounds(400, 120, 800, 500);
 

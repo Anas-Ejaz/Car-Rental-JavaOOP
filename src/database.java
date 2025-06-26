@@ -1,16 +1,16 @@
 import java.sql.*;
 
 public class database {
-	public final String URL = "jdbc:mysql://localhost:3307/car rental system"; // Your database URL
-    public final String USERNAME = "root";  // Your database username
-    public final String PASSWORD = "";  // Your database password
+	public final String URL = "jdbc:mysql://localhost:3307/car rental system";
+    public final String USERNAME = "root"; 
+    public final String PASSWORD = ""; 
     
     public boolean verifyUser(String username, String password){
         boolean isValid = false;
         
         try {
-            // connection succeeded
-            Connection con = DriverManager.getConnection(URL,USERNAME,PASSWORD);
+            // connection succeeded766
+         Connection con = DriverManager.getConnection(URL,USERNAME,PASSWORD);
             
             String sql = "SELECT * FROM login WHERE username=? AND password=?";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
@@ -27,7 +27,7 @@ public class database {
             con.close();
 
         } catch (Exception e) {
-            System.out.println("Database connection failed");
+            System.out.println("Database connection failed"+e);
         }
 
         return isValid;
@@ -160,7 +160,9 @@ public String addcars(String name, String plateno, String brand, int model, int 
             return "Car deletion failed.";
         }
     }
-//idhr sy employee
+
+
+
 public String addemp(String name, int ID, int salary, String designation, int phone ) {
     
         try {
@@ -244,7 +246,7 @@ public String addemp(String name, int ID, int salary, String designation, int ph
             String sql = "SELECT * FROM cars WHERE plateNo=?";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
             preparedStatement.setString(1, plateNo);
-
+            
             ResultSet resultSet = preparedStatement.executeQuery();
 
             if (resultSet.next()) {
@@ -253,8 +255,8 @@ public String addemp(String name, int ID, int salary, String designation, int ph
 
             preparedStatement.close();
             con.close();
-
-        } catch (Exception e) {
+        
+        } catch (Exception e) { 
             System.out.println("Database connection failed");
         }
 
@@ -266,7 +268,7 @@ public String addemp(String name, int ID, int salary, String designation, int ph
         try{        
             Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
             String sql = "SELECT Username,Phone,Address FROM signup where Username=? and Password=?";
-            String sql2 = "SELECT name,plateNo,model,color,rate FROM cars where plateNo=?";
+            String sql2 = "SELECT name,plateNo,model,Availability,rate FROM cars where plateNo=?";
             PreparedStatement preparedStatement = con.prepareStatement(sql);
             preparedStatement.setString(1, Username);
             preparedStatement.setString(2, Password);
@@ -289,7 +291,7 @@ public String addemp(String name, int ID, int salary, String designation, int ph
                 result.append("Car Name: ").append(resultSet2.getString("name")).append("\n");
                 result.append("Plate No: ").append(resultSet2.getString("plateNo")).append("\n");
                 result.append("Model: ").append(resultSet2.getString("model")).append("\n");
-                result.append("Color: ").append(resultSet2.getString("color")).append("\n");
+                result.append("Available: ").append(resultSet2.getString("Availability")).append("\n");
                 result.append("Rate per Hour: ").append(resultSet2.getInt("rate")).append("\n\n");
                 result.append("Total Price: ").append(renthours*resultSet2.getInt("rate"));
             } 

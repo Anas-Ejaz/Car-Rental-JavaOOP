@@ -1,5 +1,4 @@
 import javax.swing.*;
-// import java.awt.event.*;
 import java.awt.*;
 import java.awt.font.*;
 public class cars {
@@ -82,7 +81,6 @@ public class cars {
     a.add(carportal);
     }
 
-    //addcar
      void addcars(){
         JFrame a= new JFrame("Add Cars");
         a.setBounds(400, 120, 800, 500);
@@ -153,7 +151,7 @@ public class cars {
         engNoField.setBounds(160, 310, 150, 30); 
         a.add(engNoField);
 
-        JLabel color = new JLabel("Color:");
+        JLabel color = new JLabel("Color");
         color.setBounds(60, 365, 100, 30);
         color.setForeground(Color.white);
         a.add(color);
@@ -179,7 +177,6 @@ public class cars {
             String n2=nameplateField.getText();
             String n3=brandField.getText();
             String n6=colorField.getText();
-        
             int n4, n5, n7;
 
             try {
